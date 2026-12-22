@@ -171,12 +171,12 @@ const PF='Rubik,system-ui,sans-serif';
 
 /* ---------- looks ---------- */
 const LOOK={
-  lead:{name:'Salad',skin:'#5b3a26',hair:'#121212',style:'braids',shirt:C.red,pants:'#1d1d1d',bike:'#1c1c1c',rim:C.green},
-  riderA:{name:'Rider',skin:'#f2d3c0',hair:'#b7381d',style:'long',shirt:C.green,pants:'#2b3b6e',bike:'#e8e8e8',rim:C.red,hat:'helmet',helm:'#e8e8e8'},
-  riderB:{name:'Rider',skin:'#f4d8c6',hair:'#c2461f',style:'short',freckles:1,shirt:'#2747c9',pants:'#333',bike:C.red,rim:'#eee',hat:'helmet',helm:C.green,small:1},
-  fanA:{name:'Fan',sleeves:1,skin:'#f0cfb8',hair:'#6b4425',style:'short',glasses:1,shirt:'#5d6f7a',pants:'#2a2a2a'},
-  fanB:{name:'Fan',skin:'#f3d6c3',hair:'#e9c46a',style:'long',shirt:'#2a9d8f',pants:'#3a3a3a'},
-  fanC:{skin:'#a8754f',hair:'#5a3a22'}
+  zach:{name:'Zach',skin:'#5b3a26',hair:'#121212',style:'braids',shirt:C.red,pants:'#1d1d1d',bike:'#1c1c1c',rim:C.green},
+  elise:{name:'Elise',skin:'#f2d3c0',hair:'#b7381d',style:'long',shirt:C.green,pants:'#2b3b6e',bike:'#e8e8e8',rim:C.red,hat:'helmet',helm:'#e8e8e8'},
+  briar:{name:'Briar',skin:'#f4d8c6',hair:'#c2461f',style:'short',freckles:1,shirt:'#2747c9',pants:'#333',bike:C.red,rim:'#eee',hat:'helmet',helm:C.green,small:1},
+  joe:{name:'Joe',sleeves:1,skin:'#f0cfb8',hair:'#6b4425',style:'short',glasses:1,shirt:'#5d6f7a',pants:'#2a2a2a'},
+  heather:{name:'Heather',skin:'#f3d6c3',hair:'#e9c46a',style:'long',shirt:'#2a9d8f',pants:'#3a3a3a'},
+  kash:{skin:'#a8754f',hair:'#5a3a22'}
 };
 const SKINS=['#5b3a26','#8d5a3b','#c68e65','#f1cdb4','#3f2a1d','#e0ac85'];
 const SHIRTS=[C.green,C.red,'#f6f3ea','#111','#2747c9','#f4c20d','#555','#7b2d8e'];
@@ -225,8 +225,8 @@ function buildRoute(){
   for(let i=0;i<7;i++){const tx=rnd(600,LEN-600);tok.push({x:tx,alt:30,snack:pick(['soda','pizza','chips'])})}
   const names=[...LOCALS].sort(()=>Math.random()-.5);
   for(let i=0;i<11;i++){const rx=700+i*(LEN-1400)/11+rnd(-120,120);rid.push({x:rx,look:localLook(names[i])})}
-  rid.push({x:2700,look:LOOK.riderA,fam:1});
-  rid.push({x:6550,look:LOOK.riderB,fam:1});
+  rid.push({x:2700,look:LOOK.elise,fam:1});
+  rid.push({x:6550,look:LOOK.briar,fam:1});
   rid.sort((a,b)=>a.x-b.x);
   for(const r of rid){ob.forEach(o=>{if(Math.abs(o.x-r.x)<40)o.x+=60})}
   // backdrop buildings
@@ -778,7 +778,7 @@ function drawPack(){
 function drawPackFront(slots){const t=G.p.parked?0:G.t;for(const s of slots){if(s.y<GY)continue;const c=G.crew[s.i];if(s.x<-40)continue;ell(s.x+11,s.y+.8,13,1.8,'rgba(0,0,0,.25)');rider(s.x,s.y,c.look,c.a,t+c.ph,{})}}
 function drawPlayer(){
   const p=G.p,x=PX,y=GY-p.alt;
-  const Z=Object.assign({},LOOK.lead,{helm:C.green});
+  const Z=Object.assign({},LOOK.zach,{helm:C.green});
   if(p.crash>0){ctx.save();ctx.translate(x+10,GY-4);ctx.rotate(-1.4);rider(0,0,Z,0,0,{hat:gear==='helmet'?'helmet':'snap'});ctx.restore();for(let i=0;i<3;i++){const a=G.t*6+i*2.1;circ(x+10+Math.cos(a)*10,GY-34+Math.sin(a)*3,1.4,'#ffd34d')}return}
   if(p.parked){const k=Math.min(1,(G.finish-p.parked)*2.5);ell(x+11,GY+1,15,2.2,'rgba(0,0,0,.35)');rider(x,GY,Z,0,0.3,{bikeOnly:1});
     const zx=x+24+k*4,zy=GY-k*36;ell(zx,zy+.8,6,1.4,'rgba(0,0,0,.3)');person(zx,zy,Object.assign({},Z,{sleeves:0}),G.t,k>=1,gear==='helmet'?'helmet':'snap');
@@ -842,11 +842,11 @@ function drawFinishCrowd(){
   const x=sx(LEN+60);if(x>W+120)return;
   const y=318;
   drawBand(sx(LEN+182),y);
-  person(x,y,LOOK.fanA,G.t,G.finish>0,null);
-  person(x+18,y,LOOK.fanB,G.t+.5,false,null);
-  ell(x+23,y-15,3.4,2.4,'#9fd3ff');ell(x+24,y-18.5,2.8,2.6,LOOK.fanC.skin);for(let i=0;i<5;i++)circ(x+22+i*1.1,y-21+Math.sin(i*2)*.4,.95,LOOK.fanC.hair);circ(x+25.4,y-18.8,.35,'#111');
-  if(G.finish>0)bubble(x+10,y-44,"Let's go Salad!",7,'#ffd34d','#1a1a1a');
-
+  person(x,y,LOOK.joe,G.t,G.finish>0,null);
+  person(x+18,y,LOOK.heather,G.t+.5,false,null);
+  ell(x+23,y-15,3.4,2.4,'#9fd3ff');ell(x+24,y-18.5,2.8,2.6,LOOK.kash.skin);for(let i=0;i<5;i++)circ(x+22+i*1.1,y-21+Math.sin(i*2)*.4,.95,LOOK.kash.hair);circ(x+25.4,y-18.8,.35,'#111');
+  if(G.finish>0)bubble(x+10,y-44,"Let's go Zach!",7,'#ffd34d','#1a1a1a');
+  else{text('Joe',x+3,y-36,6,'#fff','right');text('Heather + Kash',x+12,y-36,6,'#fff','left')}
 }
 function draw(){
   ctx.setTransform(S,0,0,S,0,0);ctx.imageSmoothingEnabled=true;
@@ -915,7 +915,7 @@ function finishRun(){
   drawArt(crewN);
   $('end').hidden=false;$('end').scrollTop=0;
 }
-/* scorecard art: Salad popping a wheelie in front of his crew */
+/* scorecard art: Zach popping a wheelie in front of his crew */
 function drawArt(crewN){
   const c=$('scArt'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);
   const sk=x.createLinearGradient(0,0,0,300);sk.addColorStop(0,'#3a2d6e');sk.addColorStop(1,'#f3a560');x.fillStyle=sk;x.fillRect(0,0,900,300);
@@ -925,7 +925,7 @@ function drawArt(crewN){
   drawOn(x,()=>{const keep=G.t;G.t=.3;
     const crew=G.crew.slice(0,6);
     crew.forEach((m,i)=>{ctx.save();ctx.translate(500-i*78,262);ctx.scale(3,3);rider(0,0,m.look,i%2?18:0,i*.7,{});ctx.restore()});
-    ctx.save();ctx.translate(640,262);ctx.scale(3.4,3.4);rider(0,0,Object.assign({},LOOK.lead,{helm:C.green}),34,.3,{hat:gear==='helmet'?'helmet':'snap',jersey:1});ctx.restore();
+    ctx.save();ctx.translate(640,262);ctx.scale(3.4,3.4);rider(0,0,Object.assign({},LOOK.zach,{helm:C.green}),34,.3,{hat:gear==='helmet'?'helmet':'snap',jersey:1});ctx.restore();
     G.t=keep});
 }
 function drawOn(c2,fn){const keep=ctx;ctx=c2;try{fn()}finally{ctx=keep}}
